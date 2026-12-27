@@ -21,6 +21,7 @@ contract ChainlinkOracle is IOracle {
     }
 
     function readValue() public view override returns (uint256) {
+        // slither-disable-next-line unused-return
         (, int256 answer,, uint256 updatedAt, uint80 answeredInRound) = priceFeed.latestRoundData();
         if (answer <= 0 || updatedAt == 0 || answeredInRound == 0) revert InvalidPrice();
 
@@ -43,6 +44,7 @@ contract ChainlinkOracle is IOracle {
     }
 
     function lastUpdated() external view override returns (uint256) {
+        // slither-disable-next-line unused-return
         (,,, uint256 updatedAt,) = priceFeed.latestRoundData();
         return updatedAt;
     }
@@ -66,6 +68,7 @@ contract ChainlinkOracle is IOracle {
         if (answer <= 0) revert InvalidPrice();
 
         uint256 scaled = uint256(answer);
+        // slither-disable-next-line divide-before-multiply
         if (feedDecimals <= 18) scaled *= 10 ** (18 - feedDecimals);
         else scaled /= 10 ** (feedDecimals - 18);
 
